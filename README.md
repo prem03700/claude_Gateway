@@ -6,7 +6,7 @@ A local FastAPI gateway that exposes an Anthropic Messages-compatible endpoint t
 
 Claude Desktop (3P custom gateway) -> `http://127.0.0.1:4001/v1/messages` -> FastAPI (`gateway.py`) -> NVIDIA API -> Anthropic-compatible response/SSE stream.
 
-Current model routes are defined in `gateway.py` (`MODEL_ALIASES`). Nemotron and MiniMax are routed to NVIDIA-hosted model IDs. Kimi is not integrated in this gateway yet.
+Current model routes are defined in `gateway.py` (`MODEL_ALIASES`). Nemotron, MiniMax, and Kimi K3.1 Pro are routed through NVIDIA's OpenAI-compatible API endpoint. The Kimi picker entry uses the valid Claude-compatible ID `claude-haiku-4-5`, displayed as **Kimi K3.1 Pro** in Claude Desktop. NVIDIA account entitlement for this model must be confirmed with a live request; catalog/API-reference availability does not guarantee that every API key is authorized.
 
 A separate Node.js MCP server lives in `integrations/nemotron-mcp/`. Claude Desktop launches it as an MCP tool provider (`ask_nemotron`); it is distinct from the Python inference gateway and reads its private `.env` from that integration directory.
 

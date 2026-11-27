@@ -29,6 +29,9 @@ MODEL_ALIASES = {
     "nvidia/nemotron-3-ultra-550b-a55b": "nvidia/nemotron-3-ultra-550b-a55b",
     "claude-minimax": "minimaxai/minimax-m3.1-flash",
     "claude-opus-5-5": "minimaxai/minimax-m3.1-flash",
+    "claude-haiku-4-5": "moonshotai/kimi-k3.1-pro",
+    "kimi-k3.1-pro": "moonshotai/kimi-k3.1-pro",
+    "moonshotai/kimi-k3.1-pro": "moonshotai/kimi-k3.1-pro",
     "anthropic/claude-minimax-m3-1-flash": "minimaxai/minimax-m3.1-flash",
     "claude-sonnet-4-5-minimax": "minimaxai/minimax-m3.1-flash",
     "minimax": "minimaxai/minimax-m3.1-flash",
@@ -1126,7 +1129,8 @@ async def health():
         "default_model": DEFAULT_MODEL_ALIAS,
         "models": {
             "claude-nemotron": MODEL_ALIASES["claude-nemotron"],
-            "claude-minimax": MODEL_ALIASES["claude-minimax"]
+            "claude-minimax": MODEL_ALIASES["claude-minimax"],
+            "claude-kimi": MODEL_ALIASES["claude-haiku-4-5"]
         },
         "tool_support": True,
         "streaming": True,
