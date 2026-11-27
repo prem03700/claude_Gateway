@@ -1,0 +1,17 @@
+[Unit]
+Description=PEXXORAA Nemotron Python Gateway
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=prem-macharla
+WorkingDirectory=/home/prem-macharla/nemotron-python-gateway
+EnvironmentFile=/home/prem-macharla/nemotron-python-gateway/.env
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/home/prem-macharla/nemotron-python-gateway/.venv/bin/python -m uvicorn gateway:app --host 127.0.0.1 --port 4001
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
